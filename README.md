@@ -5,6 +5,7 @@
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases"><img src="https://img.shields.io/badge/GitHub-Releases-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=bug_report.yml"><img src="https://img.shields.io/badge/Report-Bug-EF4444?style=for-the-badge&logo=github&logoColor=white" alt="Report Bug" /></a>
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml"><img src="https://img.shields.io/badge/Request-Feature-22D3EE?style=for-the-badge&logo=github&logoColor=white" alt="Request Feature" /></a>
+<img src="https://komarev.com/ghpvc/?username=TezzCorp-Pvt-Ltd-TezzDroid&label=TOTAL%20VISITORS&color=3DDC84&style=for-the-badge" alt="Total Visitors" />
 
 # TezzDroid
 
