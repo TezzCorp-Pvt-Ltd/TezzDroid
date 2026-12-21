@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a bug, crash, or compatibility issue in TezzDroid
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **TezzDroid**! Please fill out the details below so we can reproduce and fix it quickly.
+  - type: input
+    id: app_version
+    attributes:
+      label: App Version
+      description: Version shown in Settings → About
+      placeholder: e.g. v1.0.0 (1)
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - GitHub Edition
+        - Play Edition
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & Android Version
+      description: Device model and Android OS version
+      placeholder: e.g. Xiaomi 23124RN87I · Android 15
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: What did you do right before the issue occurred?
+      placeholder: |
+        1. Open TezzDroid
+        2. Clone or launch ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots (Optional)
+      description: Paste any relevant logcat output or attach screenshots below.
+      render: shell
