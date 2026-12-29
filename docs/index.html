@@ -3,21 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TezzDroid - Isolated Android Virtual Container</title>
-  <meta name="description" content="TezzDroid is a fast, isolated Android app container for multi-profile spaces, privacy isolation, and optional Tezz microG.">
+  <title>TezzDroid — Multi-Profile Android Workspace</title>
+  <meta name="description" content="TezzDroid is a fast, multi-profile Android workspace for independent app spaces, privacy separation, and optional Tezz microG.">
   <meta name="robots" content="index, follow">
+  <meta http-equiv="refresh" content="4;url=https://droid.tezzcorp.com">
+  <link rel="canonical" href="https://droid.tezzcorp.com/">
   <link rel="icon" type="image/png" href="td-github.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TezzDroid",
+    "operatingSystem": "Android 10-17",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://droid.tezzcorp.com/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "TezzCorp Pvt. Ltd."
+    }
+  }
+  </script>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: rgba(15, 23, 42, 0.72);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #e2e8f0;
+      --bg: #050914;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-soft: rgba(30, 41, 59, 0.6);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --indigo: #6366f1;
     }
     * { box-sizing: border-box; }
-    html { font-size: clamp(14px, 1vw + 0.45rem, 16px); }
+    html { font-size: clamp(14px, 0.95vw + 0.5rem, 16px); }
     body {
       margin: 0;
       min-height: 100vh;
@@ -25,42 +44,130 @@
       flex-direction: column;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 38%),
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(34, 197, 94, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.14), transparent 42%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { width: min(92vw, 64rem); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) 0; flex: 1; }
+    .wrap {
+      width: min(92vw, 66rem);
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3.25rem) 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
     .hero {
       background: var(--surface);
       border: 0.0625rem solid var(--border);
-      backdrop-filter: blur(1rem);
-      border-radius: 1rem;
+      backdrop-filter: blur(1.1rem);
+      border-radius: 1.25rem;
       padding: clamp(1.5rem, 4vw, 2.75rem);
-      margin-bottom: 1.5rem;
+      box-shadow: 0 1.25rem 3.5rem rgba(2, 6, 23, 0.55);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .logo-pill {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 0.0625rem solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem;
+      object-fit: contain;
     }
     .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
       border-radius: 999rem;
       font-size: 0.75rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.15);
+      letter-spacing: 0.03em;
+      background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
       border: 0.0625rem solid rgba(56, 189, 248, 0.35);
-      margin-bottom: 0.85rem;
     }
-    h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.15; }
-    .lead { margin: 0 0 1.5rem; color: var(--muted); max-width: 44rem; }
-    .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 1.35rem;
+      color: var(--muted);
+      max-width: 46rem;
+      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    }
+    .redirect-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(56, 189, 248, 0.09);
+      border: 0.0625rem solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 1.35rem;
+      font-size: 0.88rem;
+    }
+    .redirect-banner strong { color: var(--accent); }
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.65rem 1.2rem; border-radius: 0.65rem; font-weight: 600;
-      text-decoration: none; font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; }
-    .btn-ghost { background: rgba(30, 41, 59, 0.7); color: var(--text); border: 0.0625rem solid var(--border); }
+    .btn:hover { transform: translateY(-0.08rem); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 0.0625rem solid var(--border);
+    }
+    .btn-sm {
+      min-height: 2.2rem;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: 0.55rem;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -69,9 +176,9 @@
     .card {
       background: var(--surface);
       border: 0.0625rem solid var(--border);
-      backdrop-filter: blur(0.8rem);
-      border-radius: 0.9rem;
-      padding: 1.25rem;
+      backdrop-filter: blur(0.85rem);
+      border-radius: 1rem;
+      padding: 1.3rem;
     }
     .card h2 { margin: 0 0 0.45rem; font-size: 1.05rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
@@ -82,26 +189,43 @@
       color: var(--muted);
       border-top: 0.0625rem solid var(--border);
     }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;">
-        <img src="td-github.png" alt="TezzDroid GitHub Edition" style="width:3.25rem;height:3.25rem;object-fit:contain;border-radius:0.75rem;background:rgba(15,23,42,0.85);padding:0.25rem;border:1px solid rgba(148,163,184,0.25);">
-        <span class="badge" style="margin-bottom:0;">TezzCorp Pvt. Ltd.</span>
+      <div class="brand-row">
+        <div class="brand-left">
+          <img src="td-github.png" alt="TezzDroid Blue Logo" class="logo-pill">
+          <img src="td-play.png" alt="TezzDroid Green Logo" class="logo-pill" loading="lazy">
+          <span class="badge">TezzCorp Pvt. Ltd.</span>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="https://droid.tezzcorp.com/docs" rel="noopener">SDK Docs</a>
       </div>
+
       <h1>TezzDroid</h1>
-      <p class="lead">A fast, isolated Android container built for multi-profile app spaces, enhanced privacy, and smooth compatibility on modern Android devices.</p>
+      <p class="lead">
+        A fast, multi-profile Android workspace built for independent app spaces, enhanced privacy separation,
+        and smooth compatibility across Android 10 through Android 17.
+      </p>
+
+      <div class="redirect-banner" id="redirectBanner">
+        <span id="redirectStatus">Redirecting to <strong>droid.tezzcorp.com</strong> in <strong id="countdown">4</strong>s…</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="cancelRedirectBtn">Stay on this page</button>
+      </div>
+
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases" target="_blank" rel="noopener">Download Releases</a>
+        <a class="btn btn-primary" href="https://droid.tezzcorp.com/">Open droid.tezzcorp.com</a>
+        <a class="btn btn-green" href="https://droid.tezzcorp.com/portal">Developer Portal</a>
+        <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases" target="_blank" rel="noopener">GitHub Releases</a>
         <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues" target="_blank" rel="noopener">Report an Issue</a>
       </div>
     </section>
 
     <section class="grid" aria-label="Architecture Highlights">
       <article class="card">
-        <h2>Multi-Profile Isolation</h2>
+        <h2>Multi-Profile App Separation</h2>
         <p>Run independent app instances across isolated user spaces with per-profile storage, accounts, and process boundaries.</p>
       </article>
       <article class="card">
@@ -114,8 +238,45 @@
       </article>
     </section>
   </main>
+
   <footer>
-    TezzCorp Pvt. Ltd. &bull; TezzDroid Public Portal
+    TezzCorp Pvt. Ltd. &bull; <a href="https://droid.tezzcorp.com/">droid.tezzcorp.com</a>
   </footer>
+
+  <script>
+    (function () {
+      var target = "https://droid.tezzcorp.com/";
+      var remaining = 4;
+      var cancelled = false;
+      var countdownEl = document.getElementById("countdown");
+      var statusEl = document.getElementById("redirectStatus");
+      var cancelBtn = document.getElementById("cancelRedirectBtn");
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", function () {
+          cancelled = true;
+          if (statusEl) {
+            statusEl.textContent = "Auto-redirect paused. Use any link below to continue.";
+          }
+          cancelBtn.style.display = "none";
+        });
+      }
+
+      var timer = setInterval(function () {
+        if (cancelled) {
+          clearInterval(timer);
+          return;
+        }
+        remaining -= 1;
+        if (countdownEl) {
+          countdownEl.textContent = String(Math.max(remaining, 0));
+        }
+        if (remaining <= 0) {
+          clearInterval(timer);
+          window.location.replace(target);
+        }
+      }, 1000);
+    })();
+  </script>
 </body>
 </html>
