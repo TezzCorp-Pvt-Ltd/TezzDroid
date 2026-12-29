@@ -2,6 +2,8 @@
 
 <img src="https://img.shields.io/badge/Android-10%20to%2017-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 10 to 17" />
 <img src="https://img.shields.io/badge/TezzDroid-Multi--Space%20Container-0C1322?style=for-the-badge&logo=android&logoColor=3DDC84" alt="TezzDroid" />
+<a href="https://droid.tezzcorp.com/"><img src="https://img.shields.io/badge/Official-Website-0284C7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Website" /></a>
+<a href="https://play.google.com/store/apps/details?id=com.tezz.droid"><img src="https://img.shields.io/badge/Google%20Play-Download-16A34A?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play" /></a>
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases"><img src="https://img.shields.io/badge/GitHub-Releases-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases" /></a>
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=bug_report.yml"><img src="https://img.shields.io/badge/Report-Bug-EF4444?style=for-the-badge&logo=github&logoColor=white" alt="Report Bug" /></a>
 <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml"><img src="https://img.shields.io/badge/Request-Feature-22D3EE?style=for-the-badge&logo=github&logoColor=white" alt="Request Feature" /></a>
@@ -9,11 +11,11 @@
 
 # TezzDroid
 
-**Isolated Multi-Space Android Container by TezzCorp Pvt Ltd**
+**Multi-Profile Android Workspace by TezzCorp Pvt Ltd**
 
-Run multiple independent profiles and app instances side-by-side with a hardware-accelerated frosted UI, per-space isolation, virtualized device identity, and real-time system boost controls.
+Run multiple independent profiles and app instances side-by-side with a hardware-accelerated frosted UI, per-space separation, custom per-space device profiles, and real-time system boost controls.
 
-[Download Latest Release](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases) - [Report a Bug](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=bug_report.yml) - [Request a Feature](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml)
+[Official Website](https://droid.tezzcorp.com/) - [Google Play](https://play.google.com/store/apps/details?id=com.tezz.droid) - [Download Latest Release](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases) - [Report a Bug](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=bug_report.yml) - [Request a Feature](https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml)
 
 </div>
 
@@ -38,8 +40,8 @@ Run multiple independent profiles and app instances side-by-side with a hardware
       <p>Live hardware-accelerated Canvas gauges for <b>CPU</b>, <b>GPU</b>, and <b>RAM</b> with one-tap Boost & Optimize, Cache Clear, and floating Stop All controls.</p>
     </td>
     <td width="50%" valign="top">
-      <h3>Privacy & Virtualization</h3>
-      <p>Per-app and global GMS modes (<code>Read-Only</code>, <code>microG</code>, <code>Hidden</code>), virtual location, device identity spoofing, and network host controls.</p>
+      <h3>Privacy &amp; Space Controls</h3>
+      <p>Per-app and global GMS modes (<code>Read-Only</code>, <code>microG</code>, <code>Hidden</code>), region location, custom device profiles, and per-app network controls.</p>
     </td>
   </tr>
 </table>
@@ -148,6 +150,11 @@ Run multiple independent profiles and app instances side-by-side with a hardware
       <h4>Feature Requests</h4>
       <p>Have an idea to improve TezzDroid?</p>
       <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml">Suggest a Feature</a>
+    </td>
+    <td align="center" width="33%">
+      <h4>Official Links</h4>
+      <p>Website, Docs &amp; Google Play</p>
+      <a href="https://droid.tezzcorp.com/">droid.tezzcorp.com</a> &bull; <a href="https://play.google.com/store/apps/details?id=com.tezz.droid">Google Play</a>
     </td>
     <td align="center" width="33%">
       <h4>Releases</h4>
