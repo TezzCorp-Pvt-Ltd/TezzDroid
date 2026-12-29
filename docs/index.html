@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TezzDroid — Multi-Profile Android Workspace</title>
+  <title>TezzDroid - Multi-Profile Android Workspace</title>
   <meta name="description" content="TezzDroid is a fast, multi-profile Android workspace for independent app spaces, privacy separation, and optional Tezz microG.">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="refresh" content="4;url=https://droid.tezzcorp.com">
   <link rel="canonical" href="https://droid.tezzcorp.com/">
   <link rel="icon" type="image/png" href="td-github.png">
   <script type="application/ld+json">
@@ -17,6 +16,7 @@
     "operatingSystem": "Android 10-17",
     "applicationCategory": "UtilitiesApplication",
     "url": "https://droid.tezzcorp.com/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.tezz.droid",
     "publisher": {
       "@type": "Organization",
       "name": "TezzCorp Pvt. Ltd."
@@ -25,18 +25,46 @@
   </script>
   <style>
     :root {
+      --bg: #f4f7fb;
+      --bg-glow-1: rgba(14, 165, 233, 0.14);
+      --bg-glow-2: rgba(16, 185, 129, 0.12);
+      --bg-glow-3: rgba(99, 102, 241, 0.10);
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-soft: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-border: rgba(2, 132, 199, 0.25);
+      --green: #16a34a;
+      --indigo: #4f46e5;
+      --shadow: 0 1.25rem 3rem rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.05);
+    }
+
+    html[data-theme="dark"] {
       --bg: #050914;
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-soft: rgba(30, 41, 59, 0.6);
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(34, 197, 94, 0.13);
+      --bg-glow-3: rgba(99, 102, 241, 0.14);
+      --surface: rgba(15, 23, 42, 0.82);
+      --surface-soft: rgba(30, 41, 59, 0.72);
       --border: rgba(148, 163, 184, 0.2);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --green: #16a34a;
       --indigo: #6366f1;
+      --shadow: 0 1.25rem 3.5rem rgba(2, 6, 23, 0.55);
+      --card-shadow: 0 0.5rem 1.5rem rgba(2, 6, 23, 0.35);
     }
+
     * { box-sizing: border-box; }
-    html { font-size: clamp(14px, 0.95vw + 0.5rem, 16px); }
+    html { font-size: clamp(14px, 0.9vw + 0.55rem, 16px); }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -44,186 +72,267 @@
       flex-direction: column;
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 86% 18%, rgba(34, 197, 94, 0.13), transparent 38%),
-        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 12%, var(--bg-glow-1), transparent 38%),
+        radial-gradient(circle at 88% 14%, var(--bg-glow-2), transparent 38%),
+        radial-gradient(circle at 50% 90%, var(--bg-glow-3), transparent 44%),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
     .wrap {
       width: min(92vw, 66rem);
       margin: 0 auto;
-      padding: clamp(1.5rem, 4vw, 3.25rem) 0;
+      padding: clamp(1.25rem, 3.5vw, 3rem) 0;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: clamp(1rem, 2vw, 1.5rem);
     }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      border: 0.0625rem solid var(--border);
+      backdrop-filter: blur(1rem);
+      border-radius: 1rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .logo-pill {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.75rem;
+      background: var(--surface-soft);
+      border: 0.0625rem solid var(--border);
+      padding: 0.25rem;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title strong {
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
     .hero {
       background: var(--surface);
       border: 0.0625rem solid var(--border);
       backdrop-filter: blur(1.1rem);
       border-radius: 1.25rem;
-      padding: clamp(1.5rem, 4vw, 2.75rem);
-      box-shadow: 0 1.25rem 3.5rem rgba(2, 6, 23, 0.55);
+      padding: clamp(1.4rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow);
     }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
-    }
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-    .logo-pill {
-      width: 3.4rem;
-      height: 3.4rem;
-      border-radius: 0.9rem;
-      background: rgba(15, 23, 42, 0.9);
-      border: 0.0625rem solid rgba(56, 189, 248, 0.35);
-      padding: 0.3rem;
-      object-fit: contain;
-    }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.3rem 0.8rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999rem;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      background: rgba(56, 189, 248, 0.14);
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
       color: var(--accent);
-      border: 0.0625rem solid rgba(56, 189, 248, 0.35);
+      border: 0.0625rem solid var(--accent-border);
+      margin-bottom: 1rem;
     }
+
     h1 {
-      margin: 0 0 0.65rem;
-      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.85rem, 3.8vw, 2.9rem);
       line-height: 1.12;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
+
     .lead {
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.5rem;
       color: var(--muted);
       max-width: 46rem;
-      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
     }
-    .redirect-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
-      border-radius: 0.85rem;
-      background: rgba(56, 189, 248, 0.09);
-      border: 0.0625rem solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 1.35rem;
-      font-size: 0.88rem;
-    }
-    .redirect-banner strong { color: var(--accent); }
+
     .cta {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.5rem;
       min-height: 2.75rem;
       padding: 0.65rem 1.25rem;
-      border-radius: 0.75rem;
+      border-radius: 0.8rem;
       font-weight: 600;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
+
     .btn:hover { transform: translateY(-0.08rem); }
+    .btn:focus-visible { outline: 0.15rem solid var(--accent); outline-offset: 0.15rem; }
+
+    .btn-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--indigo));
-      color: #fff;
+      color: #ffffff;
+      box-shadow: 0 0.5rem 1.25rem rgba(2, 132, 199, 0.22);
     }
-    .btn-green {
-      background: linear-gradient(135deg, #16a34a, #0ea5e9);
-      color: #fff;
+
+    .btn-play {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      box-shadow: 0 0.5rem 1.25rem rgba(22, 163, 74, 0.22);
     }
+
     .btn-ghost {
       background: var(--surface-soft);
       color: var(--text);
       border: 0.0625rem solid var(--border);
     }
+
     .btn-sm {
-      min-height: 2.2rem;
-      padding: 0.35rem 0.8rem;
-      font-size: 0.8rem;
-      border-radius: 0.55rem;
+      min-height: 2.4rem;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      border-radius: 0.65rem;
     }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
       gap: 1rem;
     }
+
     .card {
       background: var(--surface);
       border: 0.0625rem solid var(--border);
       backdrop-filter: blur(0.85rem);
       border-radius: 1rem;
-      padding: 1.3rem;
+      padding: 1.35rem;
+      box-shadow: var(--card-shadow);
     }
-    .card h2 { margin: 0 0 0.45rem; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     footer {
       text-align: center;
-      padding: 1.25rem;
-      font-size: 0.8rem;
+      padding: 1.25rem 1rem;
+      font-size: 0.82rem;
       color: var(--muted);
       border-top: 0.0625rem solid var(--border);
+      background: var(--surface);
     }
-    footer a { color: var(--accent); text-decoration: none; }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 36rem) {
+      .cta .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <section class="hero">
-      <div class="brand-row">
-        <div class="brand-left">
-          <img src="td-github.png" alt="TezzDroid Blue Logo" class="logo-pill">
-          <img src="td-play.png" alt="TezzDroid Green Logo" class="logo-pill" loading="lazy">
-          <span class="badge">TezzCorp Pvt. Ltd.</span>
+    <header class="topbar">
+      <div class="brand-left">
+        <img src="td-github.png" alt="TezzDroid" class="logo-pill">
+        <div class="brand-title">
+          <strong>TezzDroid</strong>
+          <span>TezzCorp Pvt. Ltd.</span>
         </div>
-        <a class="btn btn-ghost btn-sm" href="https://droid.tezzcorp.com/docs" rel="noopener">SDK Docs</a>
       </div>
+      <nav class="topbar-actions" aria-label="Quick navigation">
+        <a class="btn btn-ghost btn-sm" href="https://droid.tezzcorp.com/docs" target="_blank" rel="noopener">SDK Docs</a>
+        <a class="btn btn-ghost btn-sm" href="https://droid.tezzcorp.com/portal" target="_blank" rel="noopener">Portal</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggle" aria-label="Toggle color theme">Night</button>
+      </nav>
+    </header>
 
-      <h1>TezzDroid</h1>
+    <section class="hero">
+      <span class="badge">Android 10 – 17 &bull; Multi-Profile Workspace</span>
+      <h1>Run Apps Across Clean, Isolated Spaces</h1>
       <p class="lead">
-        A fast, multi-profile Android workspace built for independent app spaces, enhanced privacy separation,
-        and smooth compatibility across Android 10 through Android 17.
+        TezzDroid is a fast, multi-profile Android workspace built for independent app spaces,
+        enhanced privacy separation, and smooth compatibility on modern Android devices.
       </p>
 
-      <div class="redirect-banner" id="redirectBanner">
-        <span id="redirectStatus">Redirecting to <strong>droid.tezzcorp.com</strong> in <strong id="countdown">4</strong>s…</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="cancelRedirectBtn">Stay on this page</button>
-      </div>
-
       <div class="cta">
-        <a class="btn btn-primary" href="https://droid.tezzcorp.com/">Open droid.tezzcorp.com</a>
-        <a class="btn btn-green" href="https://droid.tezzcorp.com/portal">Developer Portal</a>
-        <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases" target="_blank" rel="noopener">GitHub Releases</a>
-        <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues" target="_blank" rel="noopener">Report an Issue</a>
+        <a class="btn btn-primary" href="https://droid.tezzcorp.com/" target="_blank" rel="noopener">
+          Visit Official Website
+        </a>
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.tezz.droid" target="_blank" rel="noopener">
+          <img src="td-play.png" alt="" class="btn-icon" loading="lazy">
+          Get it on Google Play
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases" target="_blank" rel="noopener">
+          <img src="td-github.png" alt="" class="btn-icon" loading="lazy">
+          GitHub Releases
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues" target="_blank" rel="noopener">
+          Report an Issue
+        </a>
       </div>
     </section>
 
-    <section class="grid" aria-label="Architecture Highlights">
+    <section class="grid" aria-label="Workspace Highlights">
       <article class="card">
         <h2>Multi-Profile App Separation</h2>
         <p>Run independent app instances across isolated user spaces with per-profile storage, accounts, and process boundaries.</p>
@@ -240,42 +349,26 @@
   </main>
 
   <footer>
-    TezzCorp Pvt. Ltd. &bull; <a href="https://droid.tezzcorp.com/">droid.tezzcorp.com</a>
+    TezzCorp Pvt. Ltd. &bull;
+    <a href="https://droid.tezzcorp.com/" target="_blank" rel="noopener">droid.tezzcorp.com</a> &bull;
+    <a href="https://play.google.com/store/apps/details?id=com.tezz.droid" target="_blank" rel="noopener">Google Play</a>
   </footer>
 
   <script>
     (function () {
-      var target = "https://droid.tezzcorp.com/";
-      var remaining = 4;
-      var cancelled = false;
-      var countdownEl = document.getElementById("countdown");
-      var statusEl = document.getElementById("redirectStatus");
-      var cancelBtn = document.getElementById("cancelRedirectBtn");
-
-      if (cancelBtn) {
-        cancelBtn.addEventListener("click", function () {
-          cancelled = true;
-          if (statusEl) {
-            statusEl.textContent = "Auto-redirect paused. Use any link below to continue.";
-          }
-          cancelBtn.style.display = "none";
-        });
-      }
-
-      var timer = setInterval(function () {
-        if (cancelled) {
-          clearInterval(timer);
-          return;
+      var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          btn.textContent = "Night";
+        } else {
+          root.setAttribute("data-theme", "dark");
+          btn.textContent = "Day";
         }
-        remaining -= 1;
-        if (countdownEl) {
-          countdownEl.textContent = String(Math.max(remaining, 0));
-        }
-        if (remaining <= 0) {
-          clearInterval(timer);
-          window.location.replace(target);
-        }
-      }, 1000);
+      });
     })();
   </script>
 </body>
