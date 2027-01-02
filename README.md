@@ -44,6 +44,16 @@ Run multiple independent profiles and app instances side-by-side with a hardware
       <p>Per-app and global GMS modes (<code>Read-Only</code>, <code>microG</code>, <code>Hidden</code>), region location, custom device profiles, and per-app network controls.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Encrypted Backup &amp; Restore</h3>
+      <p>Export and restore profile-scoped app backups (<code>.tzbk</code> with AES-256-GCM encryption), device configurations, and space mappings.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>TezzDroidLib Business SDK</h3>
+      <p>Integrate multi-profile container runtime, per-app privacy stores, and unified automation into your own Android apps. <a href="https://droid.tezzcorp.com/docs">View SDK Docs</a></p>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -141,22 +151,22 @@ Run multiple independent profiles and app instances side-by-side with a hardware
 
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <h4>Bug Reports</h4>
       <p>Found a crash or compatibility issue?</p>
       <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=bug_report.yml">Open Bug Report Form</a>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <h4>Feature Requests</h4>
       <p>Have an idea to improve TezzDroid?</p>
       <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/issues/new?template=feature_request.yml">Suggest a Feature</a>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <h4>Official Links</h4>
       <p>Website, Docs &amp; Google Play</p>
-      <a href="https://droid.tezzcorp.com/">droid.tezzcorp.com</a> &bull; <a href="https://play.google.com/store/apps/details?id=com.tezz.droid">Google Play</a>
+      <a href="https://droid.tezzcorp.com/">droid.tezzcorp.com</a> &bull; <a href="https://droid.tezzcorp.com/docs">SDK Docs</a> &bull; <a href="https://play.google.com/store/apps/details?id=com.tezz.droid">Google Play</a>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <h4>Releases</h4>
       <p>Download the latest APK builds</p>
       <a href="https://github.com/TezzCorp-Pvt-Ltd/TezzDroid/releases">View Releases</a>
